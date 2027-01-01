@@ -1,0 +1,62 @@
+# Global tools for this machine. Managed by chezmoi.
+# Runtimes are pinned: `mise upgrade` leaves exact versions alone, so bump them here.
+# Everything else tracks latest.
+
+[tools]
+# Runtimes
+node = "24.12.0"
+python = "3.12.9"
+go = "1.26.1"
+bun = "1.3.6"
+erlang = "28.3"
+elixir = "1.19.5-otp-28"
+
+# Shell & prompt
+starship = "latest"
+zoxide = "latest"
+fzf = "latest"
+
+# Modern CLI
+bat = "latest"
+eza = "latest"
+fd = "latest"
+ripgrep = "latest"
+jq = "latest"
+yq = "latest"
+
+# Charm CLI stack (scripts & TUIs)
+gum = "latest"
+glow = "latest"
+
+# Git
+delta = "latest"
+lazygit = "latest"
+
+# Editor
+helix = "latest"
+
+# Containers & cloud
+kubectl = "latest"
+k9s = "latest"
+
+# Language servers & formatters (every command in helix/languages.toml except lsp-ai)
+uv = "latest" # installs the pipx: tools
+elixir-ls = "latest"
+marksman = "latest"
+ruff = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"npm:@typescript/native-preview" = "7.0.0-dev.20260707.2" # tsgo; only dev builds exist, so "latest" resolves to nothing
+"npm:@vtsls/language-server" = "latest"
+"npm:dockerfile-language-server-nodejs" = "latest"
+"npm:prettier" = "latest"
+"npm:pyright" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+"npm:yaml-language-server" = "latest"
+"pipx:ruff-lsp" = "latest"
+
+# AI tooling
+rtk = "latest" # the Claude Code PreToolUse hook calls it
+
+[settings]
+trusted_config_paths = ["~/projects", "~/worktrees"]
+idiomatic_version_file_enable_tools = ["node", "python"]

@@ -10,15 +10,9 @@ else
   export VISUAL="hx"
 fi
 
-{{ if eq .machine "work" }}
-# -- Worktree PNPM management ------------------------------------
-export SOPS_AGE_KEY_FILE={{ .chezmoi.homeDir }}/.config/sops/age/keys.txt
-export RUSH_PNPM_STORE_PATH="{{ .chezmoi.homeDir }}/projects/teamcurri/pnpm_store"
-export JAVA_HOME=/Library/Java/JavaVirtualMachines/zulu-17.jdk/Contents/Home
-export ANDROID_HOME=$HOME/Library/Android/sdk
-export PATH=$PATH:$ANDROID_HOME/emulator
-export PATH=$PATH:$ANDROID_HOME/platform-tools
-{{ end }}
+{{ if eq .machine "work" -}}
+# ── Work machine only ───────────────────────────────────────
+{{ end -}}
 
 # ── AWS Env Vars ──────────────────────────────────────────────
 export AWS_PROFILE=default
@@ -30,6 +24,8 @@ export RIPGREP_CONFIG_PATH="$HOME/.ripgreprc"
 export LDFLAGS="-L/opt/homebrew/opt/jpeg/lib"
 export CPPFLAGS="-I/opt/homebrew/opt/jpeg/include"
 
-# ── Path Shims ──────────────────────────────────────────────
-export PATH="$HOME/.asdf/shims:$PATH"
-export PATH="$HOME/.bun/bin:$PATH"
+# ── Path ────────────────────────────────────────────────────
+# Plain exports only: Claude Code, editors, and scripts source this file.
+# Login shells reorder PATH afterwards; ~/.zprofile puts the shims back in front.
+typeset -U path PATH
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$HOME/.bun/bin:$PATH"
