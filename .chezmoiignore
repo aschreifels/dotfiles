@@ -6,3 +6,6 @@ LICENSE
 .oh-my-zsh/themes/
 .DS_Store
 **/.DS_Store
+
+# Personal and kept out of this public repo; copy it over by hand on a new machine
+.config/ai/VOICE.md
