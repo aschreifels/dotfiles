@@ -103,7 +103,7 @@ source $ZSH/oh-my-zsh.sh
 
 #Import self-defined functions
 fpath=(~/.zsh/functions $fpath)
-for fn in ~/.zsh/functions/*; do
+for fn in ~/.zsh/functions/*(N); do
   autoload -Uz "${fn:t}"
 done
 

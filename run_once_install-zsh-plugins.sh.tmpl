@@ -2,6 +2,12 @@
 #!/bin/bash
 set -euo pipefail
 
+# oh-my-zsh comes first: cloning a plugin creates ~/.oh-my-zsh, and git won't
+# clone into a folder that already has files in it.
+if [ ! -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]; then
+    git clone --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$HOME/.oh-my-zsh"
+fi
+
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 
 # zsh-autosuggestions

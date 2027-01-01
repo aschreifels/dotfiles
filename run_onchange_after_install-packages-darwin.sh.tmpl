@@ -5,6 +5,8 @@
 set -euo pipefail
 
 # ── Homebrew leftovers ────────────────────────────────────────────
+# A fresh Homebrew isn't on PATH until the next login shell
+eval "$(/opt/homebrew/bin/brew shellenv)"
 {{ range .packages.darwin.taps -}}
 brew tap {{ . | quote }}
 {{ end -}}
