@@ -32,9 +32,4 @@ bold-is-bright = false
 
 # ── Misc ──────────────────────────────────────────────────────────
 auto-update = download
-{{ if eq .machine "work" }}
-working-directory = {{ .chezmoi.homeDir }}/projects/curri
-{{ end }}
-{{ if eq .machine "personal" }}
 working-directory = {{ .chezmoi.homeDir }}/projects
-{{ end }}

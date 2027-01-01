@@ -22,6 +22,7 @@ When the user states a development preference, corrects your approach, or establ
 3. Keep entries concise — one bullet point per convention
 4. Use the same voice and format as existing entries
 5. After editing, run `chezmoi add ~/.config/ai/CONVENTIONS.md` to persist to dotfiles
+6. Then run `chezmoi apply ~/.config/ai/AGENTS.md`, which inlines the conventions for every agent
 
 ## Rules
 

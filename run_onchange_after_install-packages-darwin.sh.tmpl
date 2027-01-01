@@ -1,0 +1,38 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Re-runs when the brew list or the mise config changes.
+# mise config: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+# ── Homebrew leftovers ────────────────────────────────────────────
+# A fresh Homebrew isn't on PATH until the next login shell
+eval "$(/opt/homebrew/bin/brew shellenv)"
+{{ range .packages.darwin.taps -}}
+brew tap {{ . | quote }}
+{{ end -}}
+brew bundle --no-upgrade --file=/dev/stdin <<EOF
+{{ range .packages.darwin.brews -}}
+brew {{ . | quote }}
+{{ end -}}
+{{ range .packages.darwin.casks -}}
+cask {{ . | quote }}
+{{ end -}}
+EOF
+
+# ── mise ──────────────────────────────────────────────────────────
+MISE="$HOME/.local/bin/mise"
+if [ ! -x "$MISE" ]; then
+    curl -fsSL https://mise.run | MISE_INSTALL_HELP=0 sh
+fi
+# From $HOME, so a project's config can't change what gets installed
+cd "$HOME"
+"$MISE" install --yes
+
+# ── mise zsh completions ──────────────────────────────────────────
+mkdir -p "$HOME/.local/share/zsh/site-functions"
+"$MISE" completion zsh > "$HOME/.local/share/zsh/site-functions/_mise"
+
+# ── bat cache (goes stale whenever bat's version changes) ─────────
+"$MISE" exec -- bat cache --build
+
+{{ end -}}

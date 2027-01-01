@@ -19,20 +19,10 @@
       "{{ .chezmoi.homeDir }}/.config/ai",
       "{{ .chezmoi.homeDir }}/dossiers",
       "{{ .chezmoi.homeDir }}/dossiers-archive",
-      "{{ .chezmoi.homeDir }}/projects/necro-kb"
+      "{{ .chezmoi.homeDir }}/worktrees"
     ]
   },
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "{{ .chezmoi.homeDir }}/.claude/hooks/kb-pulse.sh"
-          }
-        ]
-      }
-    ],
     "PreToolUse": [
       {
         "matcher": "Bash",

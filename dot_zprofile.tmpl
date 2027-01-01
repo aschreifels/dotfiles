@@ -1,0 +1,11 @@
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# path_helper (/etc/zprofile) and brew both jump the queue in login shells,
+# so put the mise shims back in front.
+export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
+
+# .NET Core SDK tools
+export PATH="$PATH:{{ .chezmoi.homeDir }}/.dotnet/tools"
+
+# Coursier
+export PATH="$PATH:{{ .chezmoi.homeDir }}/Library/Application Support/Coursier/bin"

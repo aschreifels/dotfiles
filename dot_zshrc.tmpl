@@ -70,7 +70,10 @@ ZSH_THEME=""
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git asdf aws brew docker redis-cli zsh-autosuggestions zsh-syntax-highlighting)
+plugins=(git aws brew docker redis-cli zsh-autosuggestions zsh-syntax-highlighting)
+
+# Completions written by chezmoi's install script (must precede compinit)
+fpath=(~/.local/share/zsh/site-functions $fpath)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -100,13 +103,13 @@ source $ZSH/oh-my-zsh.sh
 
 #Import self-defined functions
 fpath=(~/.zsh/functions $fpath)
-for fn in ~/.zsh/functions/*; do
+for fn in ~/.zsh/functions/*(N); do
   autoload -Uz "${fn:t}"
 done
 
-# Note: env var exports (SOPS_AGE_KEY_FILE, RUSH_PNPM_STORE_PATH, JAVA_HOME,
-# ANDROID_HOME, AWS_PROFILE, XDG_CONFIG_HOME, BAT_THEME, RIPGREP_CONFIG_PATH,
-# asdf shims on PATH) moved to ~/.zshenv so non-interactive shells pick them up.
+# Note: env var exports (AWS_PROFILE, XDG_CONFIG_HOME, BAT_THEME,
+# RIPGREP_CONFIG_PATH, mise shims on PATH) live in ~/.zshenv so non-interactive
+# shells pick them up.
 
 # ── Modern CLI aliases ──────────────────────────────────────────────
 alias ls="eza --icons"
@@ -120,6 +123,8 @@ alias bat="bat"
 
 # ── Pre Shell Evals ──────────────────────────────────────────────
 eval "$(/opt/homebrew/bin/brew shellenv)"
+# After brew (so mise wins on PATH), before the tools it provides
+eval "$(~/.local/bin/mise activate zsh)"
 eval "$(zoxide init zsh)"
 
 if [ -z "$SSH_AUTH_SOCK" ]; then
@@ -127,4 +132,4 @@ if [ -z "$SSH_AUTH_SOCK" ]; then
 fi
 
 eval "$(starship init zsh)"
-eval "$(omp completions zsh)"
+(( $+commands[omp] )) && eval "$(omp completions zsh)"

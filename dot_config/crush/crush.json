@@ -5,8 +5,7 @@
       "~/.config/crush/skills"
     ],
     "context_paths": [
-      "~/.config/ai/CONVENTIONS.md",
-      "~/.config/ai/CONVENTION-TRACKING.md",
+      "~/.config/ai/AGENTS.md",
       "~/.config/crush/skills/cmux-notifications/SKILL.md",
       "~/.config/crush/skills/cwt-orchestrator/SKILL.md"
     ]
@@ -53,7 +52,7 @@
       }
     },
     "typescript": {
-      "command": "vstls",
+      "command": "vtsls",
       "args": [
         "--stdio"
       ]

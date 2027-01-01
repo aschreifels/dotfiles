@@ -22,7 +22,8 @@ max_tokens = 128
 fim = { start = "<fim_prefix>", middle = "<fim_suffix>", end = "<fim_middle>" }
 
 [language-server.ruff]
-command = "ruff-lsp"
+command = "ruff"
+args = ["server"]
 
 [language-server.pyright]
 command = "pyright-langserver"
