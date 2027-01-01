@@ -47,7 +47,12 @@ if git -C "$cwd" rev-parse --git-dir >/dev/null 2>&1; then
 fi
 
 # Abbreviate model name
-model_short=$(echo "$model_id" | sed 's/us\.anthropic\.claude-//' | sed 's/opus-4-6.*/opus/' | sed 's/sonnet-4-5.*/sonnet/' | sed 's/haiku.*/haiku/')
+# The family is the first alphabetic word after "claude-", whatever the version
+# or provider prefix. IDs from other vendors pass through unchanged.
+model_short="$model_id"
+if [[ "$model_id" =~ claude-([0-9.-]*-)?([a-z]+) ]]; then
+    model_short="${BASH_REMATCH[2]}"
+fi
 
 # Build status line parts
 parts=""

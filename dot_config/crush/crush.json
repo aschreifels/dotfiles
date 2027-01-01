@@ -53,7 +53,7 @@
       }
     },
     "typescript": {
-      "command": "vstls",
+      "command": "vtsls",
       "args": [
         "--stdio"
       ]
