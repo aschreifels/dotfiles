@@ -60,3 +60,13 @@ rtk = "latest" # the Claude Code PreToolUse hook calls it
 [settings]
 trusted_config_paths = ["~/projects", "~/worktrees"]
 idiomatic_version_file_enable_tools = ["node", "python"]
+
+[tasks.refresh]
+description = "Bring this machine current: mise, dotfiles, mise tools, Homebrew"
+dir = "~"
+run = [
+  "mise self-update --yes",
+  "chezmoi update",
+  "mise upgrade",
+  "brew upgrade",
+]
