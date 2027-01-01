@@ -4,12 +4,13 @@
 
 [tools]
 # Runtimes
-node = "24.12.0"
-python = "3.12.9"
-go = "1.26.1"
-bun = "1.3.6"
-erlang = "28.3"
-elixir = "1.19.5-otp-28"
+node = "26.15.1"
+python = "3.15.3"
+go = "1.27.5"
+bun = "1.5.0"
+erlang = "29.2.1"
+elixir = "1.20.5-otp-29" # the OTP suffix has to match erlang above
+rust = { version = "1.101.0", components = ["rust-analyzer", "rust-src"] } # via rustup, in ~/.rustup and ~/.cargo
 
 # Shell & prompt
 starship = "latest"
@@ -40,7 +41,7 @@ kubectl = "latest"
 k9s = "latest"
 
 # Language servers & formatters (every command in helix/languages.toml except lsp-ai)
-uv = "latest" # installs the pipx: tools
+uv = "latest"
 elixir-ls = "latest"
 marksman = "latest"
 ruff = "latest"
@@ -52,14 +53,14 @@ ruff = "latest"
 "npm:pyright" = "latest"
 "npm:vscode-langservers-extracted" = "latest"
 "npm:yaml-language-server" = "latest"
-"pipx:ruff-lsp" = "latest"
 
 # AI tooling
 rtk = "latest" # the Claude Code PreToolUse hook calls it
 
 [settings]
 trusted_config_paths = ["~/projects", "~/worktrees"]
-idiomatic_version_file_enable_tools = ["node", "python"]
+# rust is here so a project's rust-toolchain.toml beats the global version
+idiomatic_version_file_enable_tools = ["node", "python", "rust"]
 
 [tasks.refresh]
 description = "Bring this machine current: mise, dotfiles, mise tools, Homebrew"
